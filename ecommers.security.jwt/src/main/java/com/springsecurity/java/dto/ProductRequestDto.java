@@ -1,0 +1,14 @@
+package com.springsecurity.java.dto;
+
+import lombok.Data;
+
+@Data
+public class ProductRequestDto {
+    private String name;
+
+    private double price;
+
+    private String category;
+
+    private boolean available;
+}
