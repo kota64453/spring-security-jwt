@@ -4,14 +4,17 @@ import com.springsecurity.java.dto.ProductRequestDto;
 import com.springsecurity.java.dto.ProductResponseDto;
 import com.springsecurity.java.entity.Product;
 import com.springsecurity.java.exception.ProductExistsException;
+import com.springsecurity.java.exception.ProductNotFoundException;
 import com.springsecurity.java.repository.ProductRepository;
+import com.springsecurity.java.service.ProductService;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 @Service
 @RequiredArgsConstructor
-public class ProductServiceImpl {
+public class ProductServiceImpl implements ProductService {
     private final ProductRepository repository;
 
     private final ModelMapper modelMapper;

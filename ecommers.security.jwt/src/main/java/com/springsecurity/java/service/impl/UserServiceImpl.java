@@ -4,14 +4,16 @@ import com.springsecurity.java.dto.UserResponseDto;
 import com.springsecurity.java.entity.User;
 import com.springsecurity.java.exception.UserNotFoundException;
 import com.springsecurity.java.repository.UserRepository;
+import com.springsecurity.java.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 
 @RequiredArgsConstructor
-public class UserServiceImpl {
-       implements UserService {
+public class UserServiceImpl implements UserService {
 
         private final UserRepository repository;
 

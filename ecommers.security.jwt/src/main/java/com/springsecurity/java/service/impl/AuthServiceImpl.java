@@ -1,24 +1,29 @@
 package com.springsecurity.java.service.impl;
 
 import com.springsecurity.java.dto.AuthResponseDto;
+import com.springsecurity.java.dto.LoginRequestDto;
+import com.springsecurity.java.dto.SignupRequestDto;
 import com.springsecurity.java.dto.UserResponseDto;
 import com.springsecurity.java.entity.User;
 import com.springsecurity.java.exception.InvalidCredentialsException;
 import com.springsecurity.java.exception.UserExistsException;
+import com.springsecurity.java.exception.UserNotFoundException;
 import com.springsecurity.java.security.JwtUtil;
+import com.springsecurity.java.service.AuthService;
 import com.springsecurity.java.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 
 @RequiredArgsConstructor
-public class AuthServiceImpl {
-         implements AuthService {
+public class AuthServiceImpl implements AuthService {
 
         private final UserService userService;
 
-        private final modelMapper modelMapper;
+        private final ModelMapper modelMapper;
 
         private final PasswordEncoder passwordEncoder;
 

@@ -1,6 +1,8 @@
 package com.springsecurity.java.service;
 
+import com.springsecurity.java.dto.ProductRequestDto;
 import com.springsecurity.java.dto.ProductResponseDto;
+import com.springsecurity.java.exception.ProductExistsException;
 import com.springsecurity.java.exception.ProductNotFoundException;
 
 import java.util.List;

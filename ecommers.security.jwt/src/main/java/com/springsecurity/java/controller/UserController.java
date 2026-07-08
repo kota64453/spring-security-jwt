@@ -5,6 +5,7 @@ import com.springsecurity.java.entity.User;
 import com.springsecurity.java.exception.UserNotFoundException;
 import com.springsecurity.java.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
