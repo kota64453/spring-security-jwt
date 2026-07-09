@@ -6,7 +6,6 @@ import lombok.Data;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
 import java.util.Collection;
 import java.util.List;
 @Data
@@ -30,11 +29,24 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority(this.role.name()));
+        System.out.println("Email = " + email);
+        System.out.println("Role = " + role);
+        System.out.println("========== DEBUG ==========");
+        System.out.println("User ID : " + id);
+        System.out.println("Email   : " + email);
+        System.out.println("Role    : " + role);
+        System.out.println("===========================");
+
+        if (role == null) {
+            throw new IllegalStateException("Role is NULL for user: " + email);
+        }
+        return List.of(new SimpleGrantedAuthority(role.name()));
     }
 
     @Override
     public String getUsername() {
-        return this.name;
+        return this.email;
     }
+
+
 }

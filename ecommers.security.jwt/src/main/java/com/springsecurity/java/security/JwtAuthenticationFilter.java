@@ -118,7 +118,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = jwtUtil.retrieveTokenFromRequest(request);
         try {
             if (token == null)
-                throw new AuthenticationException("Authorization header is empty");
+                filterChain.doFilter(request, response);
+                //throw new AuthenticationException("Authorization header is empty");
 
             String email = jwtUtil.retrieveEmailFromToken(token);
             List<String> roles = jwtUtil.retrieveRolesFromToken(token);

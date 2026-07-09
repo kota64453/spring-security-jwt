@@ -5,6 +5,7 @@ import com.springsecurity.java.dto.LoginRequestDto;
 import com.springsecurity.java.dto.SignupRequestDto;
 import com.springsecurity.java.dto.UserResponseDto;
 import com.springsecurity.java.entity.User;
+import com.springsecurity.java.enums.Role;
 import com.springsecurity.java.exception.InvalidCredentialsException;
 import com.springsecurity.java.exception.UserExistsException;
 import com.springsecurity.java.exception.UserNotFoundException;
@@ -128,6 +129,7 @@ public class AuthServiceImpl implements AuthService {
            /* userService.findByEmail(
                     signupRequestDto.getEmail()
             );*/
+
             if(userService.existsByEmail(signupRequestDto.getEmail())) {
                 throw new UserExistsException(
                         "User already exists with email : "
@@ -145,6 +147,11 @@ public class AuthServiceImpl implements AuthService {
                             signupRequestDto,
                             User.class
                     );
+
+            if (user.getRole() == null) {
+                user.setRole(Role.ROLE_CUSTOMER);
+            }
+
 
 
 
