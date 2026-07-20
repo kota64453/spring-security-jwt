@@ -4,13 +4,20 @@ import lombok.Data;
 
 @Data
 public class ProductResponseDto {
-    Integer id;
 
-    String name;
+    private Integer id;
 
-    double price;
+    private String name;
 
-    String category;
+    private Double price;
 
-    boolean available;
+    private String description;
+
+    private String imageUrl;
+
+    private Double rating;
+
+    private String category;
+
+    private boolean available;
 }

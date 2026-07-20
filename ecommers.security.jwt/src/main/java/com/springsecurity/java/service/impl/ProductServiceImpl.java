@@ -160,6 +160,13 @@ public class ProductServiceImpl implements ProductService {
                 request.getPrice()
         );
 
+
+        existingProduct.setDescription(request.getDescription());
+
+        existingProduct.setImageUrl(request.getImageUrl());
+
+        existingProduct.setRating(request.getRating());
+
         existingProduct.setCategory(
                 request.getCategory()
         );

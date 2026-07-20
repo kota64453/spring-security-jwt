@@ -54,18 +54,6 @@ public class JwtUtil {
     }
 
 
-    /*
-
-    public User authorizeToken(String token) throws JWTVerificationException, UserNotFoundException {
-        var email = retrieveEmailFromToken(token);
-        return modelMapper.map(userService.existsByEmail(email), User.class);
-    }
-    /*
-    //why this method is for?
-    public User authorizeEmailForTests(String email) throws UserNotFoundException {
-        //Converting the UserDTO to User class for testing the Role check
-        return modelMapper.map(userService.existsByEmail(email), User.class);
-    } */
 
     public String retrieveTokenFromRequest(HttpServletRequest request) {
         String authorizationHeader = request.getHeader(HttpHeaders.AUTHORIZATION);

@@ -4,9 +4,18 @@ import lombok.Data;
 
 @Data
 public class ProductRequestDto {
+
+    private Integer id;
+
     private String name;
 
-    private double price;
+    private Double price;
+
+    private String description;
+
+    private String imageUrl;
+
+    private Double rating;
 
     private String category;
 

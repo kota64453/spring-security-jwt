@@ -117,11 +117,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String token = jwtUtil.retrieveTokenFromRequest(request);
         try {
-            if (token == null)
+            if (token == null){
                 filterChain.doFilter(request, response);
+            return;
+        }
                 //throw new AuthenticationException("Authorization header is empty");
 
-            String email = jwtUtil.retrieveEmailFromToken(token);
+          String email = jwtUtil.retrieveEmailFromToken(token);
             List<String> roles = jwtUtil.retrieveRolesFromToken(token);
 
             List<GrantedAuthority> authorities =
@@ -148,6 +150,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             log.info("Authentication successful");
             log.info("Email : " + email);
             log.info("Roles : " + roles);
+            log.info("Authorities = {}", authentication.getAuthorities());
 
         }
         catch (AuthenticationException e) {
@@ -159,25 +162,20 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                             "message":"Authorization header is empty"
                         }
                     """);
+
         }
         catch (JWTVerificationException e) {
             log.error("Invalid JWT token : {}", e.getMessage());
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.setContentType("application/json");
-            /*
-            response.getWriter().write(
-    "{\n" +
-    "   \"message\":\"Authorization header is missing\"\n" +
-    "}"
-);
-Java 15 introduced multiline string literals
-             */
+
 
             response.getWriter().write("""
                         {
                             "message":"Invalid Authorization token"
                         }
                     """);
+            return;
         }
 
         filterChain.doFilter(request,response);
